@@ -135,7 +135,7 @@ Unit tests are implemented using the **Unity** framework. Each test file corresp
 | 10 | `test_fsm_speed_out_of_range` | FR-FSM-003 | Speed outside [V_EGO_MIN, V_EGO_MAX] leads to STANDBY or POST_BRAKE | 2 |
 | 11 | `test_fsm_standby_to_warning` | FR-DEC-011 | STANDBY must go to WARNING before any BRAKE state | 1 |
 | 12 | `test_fsm_escalation_immediate` | FR-DEC-008 | Brake level escalation is immediate (no debounce) | 1 |
-| 13 | `test_fsm_deescalation_debounce` | FR-DEC-009, FR-DEC-010 | Brake level de-escalation requires 200 ms debounce | 1 |
+| 13 | `test_fsm_deescalation_debounce` | FR-DEC-010 | Brake level de-escalation requires 200 ms debounce | 1 |
 | 14 | `test_fsm_warning_to_brake_after_timer` | FR-DEC-007 | WARNING only transitions to BRAKE after 0.8 s in WARNING | 1 |
 | 15 | `test_fsm_post_brake_hold` | FR-FSM-002 | POST_BRAKE holds for 2.0 s or until driver acceleration | 2 |
 | 16 | `test_fsm_brake_to_post_brake_at_stop` | FR-FSM-002 | When `v_ego < 0.01 m/s` in brake, transition to POST_BRAKE | 1 |
