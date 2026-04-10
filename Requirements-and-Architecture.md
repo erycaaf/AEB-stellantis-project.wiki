@@ -31,7 +31,7 @@
 
 The AEB system follows a **three-layer ADAS architecture**:
 
-<img width="1815" height="335" alt="image" src="https://github.com/user-attachments/assets/87e60e92-d5b3-4998-9124-7ecf880c8946" />
+<img width="1815" height="250" alt="image" src="https://github.com/user-attachments/assets/87e60e92-d5b3-4998-9124-7ecf880c8946" />
 
 ---
 
