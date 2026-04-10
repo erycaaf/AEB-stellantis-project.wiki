@@ -140,7 +140,7 @@ Unit tests are implemented using the **Unity** framework. Each test file corresp
 | 17 | `test_deceleration_values` | SRS Table 10, FR-BRK-001 | Deceleration values correct (2.0, 4.0, 6.0 m/s²) | 3 |
 | 18 | `test_fsm_distance_based_thresholds` | SRS Table 10 | Distance thresholds (5 m, 10 m, 20 m) trigger correct brake levels | 3 |
 | 19 | `test_fsm_ttc_based_thresholds` | SRS Table 10 | TTC thresholds trigger correct WARNING/brake levels | 4 |
-| 20 | `test_fsm_dbrake_floor_condition` | FR-DEC-005 | `d_brake ≥ distance` triggers BRAKE_L3 (highest priority) | 1 |
+| 20 | `test_fsm_dbrake_floor_condition` | FR-DEC-003 | `d_brake ≥ distance` triggers BRAKE_L3 (highest priority) | 1 |
 | 21 | `test_fsm_warning_debounce_on_exit` | FR-DEC-010 | WARNING requires 200 ms debounce before returning to STANDBY | 1 |
 | 22 | `test_fsm_state_timer_updates` | FR-FSM-002 | `state_timer` increments while in same state, resets on transition | 2 |
 | 23 | `test_fsm_warn_timer_output` | FR-DEC-007 | `warn_timer` output correctly tracks time spent in WARNING state | 1 |
@@ -186,21 +186,46 @@ Unit tests are implemented using the **Unity** framework. Each test file corresp
 
 ## 8. Unit Tests — Alert and PID
 
-> **Work in progress.** Test tables for `aeb_alert.c` and `aeb_pid.c` will be added here.
+**Modules:** `aeb_alert.c`, `aeb_pid.c` · **Requirements:** FR-ALR-001..004, FR-BRK-001..007, FR-DEC-006..007
 
-### Alert (`aeb_alert.c`)
+| Test | Function | Requirement(s) | Verification objective | CHECKs |
+|---|---|---|---|---|
+| 1 | `test_pid_no_braking_in_standby` | FR-BRK-007 | Output `brake_pct` and `brake_bar` are zero in STANDBY state | 2 |
+| 2 | `test_pid_no_braking_in_off` | FR-BRK-007 | Output `brake_pct` is zero in OFF state even with `decel_target > 0` | 1 |
+| 3 | `test_pid_no_braking_in_warning` | FR-BRK-007 | Output `brake_pct` is zero in WARNING state (alert only, no braking) | 1 |
+| 4 | `test_pid_brake_l1_produces_output` | FR-BRK-002 | PI controller produces positive `brake_pct` and `brake_bar` after 50 cycles in BRAKE_L1 | 2 |
+| 5 | `test_pid_output_clamping` | FR-BRK-007 | Output saturates within [0, 100] % for `brake_pct` and [0, 10] bar for `brake_bar` | 3 |
+| 6 | `test_pid_jerk_limiting` | FR-BRK-004 | Output change per cycle does not exceed 1.667 %/cycle across 100 cycles | 1 |
+| 7 | `test_pid_steady_state_convergence` | FR-BRK-002 | PI output > 30 % (actively braking) and drift < 2 % over 50 cycles with first-order plant (τ = 100 ms) | 2 |
+| 8 | `test_pid_max_braking_capability` | FR-BRK-003 | Achieved deceleration ≥ 5.0 m/s² after integral accumulation (10 000 cycles open-loop) | 1 |
+| 9 | `test_pid_post_brake_hold` | FR-BRK-005 | Braking continues in POST_BRAKE; output stable across BRAKE_L3 → POST_BRAKE transition (drop < 5 %) | 2 |
+| 10 | `test_pid_reset_on_standby` | FR-BRK-001 | Integrator clears on STANDBY return; first cycle after reset has no carry-over | 2 |
+| 11 | `test_pid_no_abrupt_jumps` | FR-BRK-001 | No deceleration jumps > 2 m/s² (33.3 %) between consecutive cycles | 1 |
+| 12 | `test_pid_bar_conversion` | FR-BRK-007 | `brake_bar == brake_pct / 10` always holds | 1 |
+| 13 | `test_alert_off` | FR-ALR-004 | `alert_type = NONE`, `alert_active = 0`, `buzzer = SILENT` in OFF state | 3 |
+| 14 | `test_alert_standby` | FR-ALR-004 | `alert_type = NONE`, `alert_active = 0` in STANDBY state | 2 |
+| 15 | `test_alert_warning` | FR-ALR-001, FR-ALR-002 | `alert_type = BOTH`, `alert_active = 1`, `buzzer = SINGLE` in WARNING state | 3 |
+| 16 | `test_alert_brake_l1` | FR-ALR-001, FR-ALR-002 | `alert_type = BOTH`, `alert_active = 1`, `buzzer = DOUBLE` in BRAKE_L1 state | 3 |
+| 17 | `test_alert_brake_l2` | FR-ALR-001, FR-ALR-002 | `alert_type = BOTH`, `buzzer = FAST_PULSE` in BRAKE_L2 state | 2 |
+| 18 | `test_alert_brake_l3` | FR-ALR-001, FR-ALR-002 | `alert_type = BOTH`, `buzzer = CONTINUOUS` in BRAKE_L3 state | 2 |
+| 19 | `test_alert_post_brake` | FR-ALR-004 | `alert_type = NONE`, `alert_active = 0`, `buzzer = SILENT` in POST_BRAKE state | 3 |
+| 20 | `test_alert_invalid_state` | MISRA C:2012 | `alert_type = NONE`, `alert_active = 0` for unknown FSM state (safe default) | 2 |
+| 21 | `test_override_none` | FR-DEC-006, FR-DEC-007 | No override returned when `brake_pedal = 0` and `steering_angle = 0` | 1 |
+| 22 | `test_override_brake_pedal` | FR-DEC-006 | Override active when `brake_pedal = 1` | 1 |
+| 23 | `test_override_steering_positive` | FR-DEC-007 | Override active at `steering_angle = +6°` (exceeds 5° threshold) | 1 |
+| 24 | `test_override_steering_negative` | FR-DEC-007 | Override active at `steering_angle = −7°` (exceeds 5° threshold) | 1 |
+| 25 | `test_override_steering_boundary` | FR-DEC-007 | No override at exactly 5.0° (threshold is strictly greater than) | 1 |
+| 26 | `test_override_steering_below` | FR-DEC-007 | No override at 4.9° (below threshold) | 1 |
+| 27 | `test_override_both` | FR-DEC-006, FR-DEC-007 | Override active when both brake pedal and steering exceed thresholds | 1 |
 
-**Requirements:** FR-ALR-001..004
+**Total CHECKs: 46**
 
-*Test table to be added.*
-
----
-
-### PID Brake Controller (`aeb_pid.c`)
-
-**Requirements:** FR-BRK-001..007
-
-*Test table to be added.*
+> **Note — corrected requirement references vs. original table:**
+> - Test 10 (`test_pid_reset_on_standby`): cited as `FR-BRK-006` in the source table, corrected to `FR-BRK-001`. FR-BRK-006 covers accelerator release after stop; integrator reset on STANDBY return is a smooth-transition concern covered by FR-BRK-001.
+>
+> **Previously corrected in the TTC/FSM table (section 6):**
+> - Test 13 (`test_fsm_deescalation_debounce`): `FR-DEC-009` removed (absorbed by FR-DEC-001 in SRS v2); corrected to `FR-DEC-010` only.
+> - Test 20 (`test_fsm_dbrake_floor_condition`): `FR-DEC-005` removed (not adopted in SRS v2); corrected to `FR-DEC-003` (the braking floor requirement).
 
 ---
 
