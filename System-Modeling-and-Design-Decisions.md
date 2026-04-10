@@ -22,7 +22,7 @@
 
 ## 1. Modeling Approach
 
-The AEB system is developed using **Model-Based Development (MBD)** in Simulink and Stateflow. Each functional block is implemented as a MATLAB Function block (EML chart) inside a Stateflow machine, with a clear correspondence between model blocks and C source files in the embedded implementation.
+The AEB system is developed using **Model-Based Design (MBD)** in Simulink and Stateflow. Each functional block is implemented as a MATLAB Function block (EML chart) inside a Stateflow machine, with a clear correspondence between model blocks and C source files in the embedded implementation.
 
 | Stateflow chart | Simulink path | Sample time |
 |---|---|---|
