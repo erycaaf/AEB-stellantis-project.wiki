@@ -1,5 +1,3 @@
-# Verification and Validation
-
 > V&V strategy and results — AEB system · SRS v2.0 · NFR-VAL-001..007
 
 ---
