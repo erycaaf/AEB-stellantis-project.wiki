@@ -1,5 +1,3 @@
-# C Implementation and Unit Tests
-
 > Embedded C implementation — AEB system · SRS v2.0 · MISRA C:2012
 
 ---
