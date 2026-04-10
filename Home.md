@@ -1,6 +1,6 @@
 # Autonomous Emergency Braking (AEB)
 
-> Graduate Program in Automotive Software Development — SWT3 Final Project
+> Post Graduate Program in Automotive Software Development — SWT3 Final Project
 
 > Stellantis · Centro de Informática UFPE · FACEPE · April 2026
 
