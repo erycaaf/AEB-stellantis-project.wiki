@@ -8,7 +8,7 @@
 
 ## Overview
 
-This wiki documents the full development lifecycle of an **Autonomous Emergency Braking (AEB)** system, designed and implemented as part of the Technological Residency in Embedded Software Development for the Automotive Sector.
+This wiki documents the full development lifecycle of an **Autonomous Emergency Braking (AEB)** system, designed and implemented as part of the Technological Residency in Software Development for the Automotive Sector.
 
 The system detects rear-end collision risk between an ego vehicle and a target vehicle and autonomously applies progressive braking to avoid or mitigate impact. It operates in the **10–60 km/h** speed range, targeting three Euro NCAP scenarios (CCRs, CCRm, and CCRb — with a 7-state Finite State Machine and a dual-criterion decision logic based on TTC and minimum braking distance.
 
