@@ -1,5 +1,3 @@
-# System Modeling and Design Decisions
-
 > Simulink/Stateflow model — AEB system · SRS v2.0
 
 ---
