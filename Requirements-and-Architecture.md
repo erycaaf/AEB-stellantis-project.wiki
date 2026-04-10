@@ -1,5 +1,3 @@
-# Requirements and Architecture
-
 > Based on **Software Requirements Specification v2.0** — Autonomous Emergency Braking (AEB)
 
 ---
