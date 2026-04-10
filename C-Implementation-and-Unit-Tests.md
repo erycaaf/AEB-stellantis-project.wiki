@@ -220,13 +220,6 @@ Unit tests are implemented using the **Unity** framework. Each test file corresp
 
 **Total CHECKs: 46**
 
-> **Note — corrected requirement references vs. original table:**
-> - Test 10 (`test_pid_reset_on_standby`): cited as `FR-BRK-006` in the source table, corrected to `FR-BRK-001`. FR-BRK-006 covers accelerator release after stop; integrator reset on STANDBY return is a smooth-transition concern covered by FR-BRK-001.
->
-> **Previously corrected in the TTC/FSM table (section 6):**
-> - Test 13 (`test_fsm_deescalation_debounce`): `FR-DEC-009` removed (absorbed by FR-DEC-001 in SRS v2); corrected to `FR-DEC-010` only.
-> - Test 20 (`test_fsm_dbrake_floor_condition`): `FR-DEC-005` removed (not adopted in SRS v2); corrected to `FR-DEC-003` (the braking floor requirement).
-
 ---
 
 *← [System Modeling and Design Decisions](System-Modeling-and-Design-Decisions) · [Verification and Validation](Verification-and-Validation) →*
