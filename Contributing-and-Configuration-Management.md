@@ -180,10 +180,10 @@ List known limitations, assumptions, or follow-up actions.
 | Source files | `aeb_<module>.c/.h` | `aeb_fsm.c` |
 | Public functions | `aeb_<module>_<verb>[_<noun>]()` | `aeb_fsm_step()`, `aeb_fsm_init()` |
 | Private functions | `static <verb>_<noun>()` | `static evaluate_threat()` |
-| Types (structs) | `AEB_<Name>_t` | `AEB_SensorData_t` |
-| Enums | `AEB_<Name>_e` | `AEB_FsmState_e` |
-| Constants / macros | `AEB_<MODULE>_<NAME>` | `AEB_FSM_TTC_WARNING` |
-| Config parameters | `<MODULE>_<NAME>` in `aeb_config.h` | `TTC_THRESHOLD_WARNING` |
+| Structs | `<module>_<role>_t` | `perception_output_t`, `fsm_output_t`, `driver_input_t` |
+| Enums | `<module>_<n>_e` | `fsm_state_e` |
+| Timing / cycle macros | `AEB_<n>` | `AEB_CYCLE_TIME_MS`, `AEB_DT` |
+| Config parameters | `<DOMAIN>_<n>` in `aeb_config.h` | `TTC_WARNING`, `DECEL_L3`, `PID_KP`, `CAN_BAUD_RATE` |
 
 ### Test functions
 
