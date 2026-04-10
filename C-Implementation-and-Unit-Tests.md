@@ -6,12 +6,11 @@
 
 1. [Software Modules](#1-software-modules)
 2. [MISRA C:2012 Compliance](#2-misra-c2012-compliance)
-3. [Test Framework and Coverage Targets](#3-test-framework-and-coverage-targets)
-4. [Unit Tests — Perception](#4-unit-tests--perception)
-5. [Unit Tests — CAN Interface](#5-unit-tests--can-interface)
-6. [Unit Tests — TTC and FSM](#6-unit-tests--ttc-and-fsm)
-7. [Unit Tests — UDS Diagnostics](#7-unit-tests--uds-diagnostics)
-8. [Unit Tests — Alert and PID](#8-unit-tests--alert-and-pid)
+3. [Unit Tests — Perception](#4-unit-tests--perception)
+4. [Unit Tests — CAN Interface](#5-unit-tests--can-interface)
+5. [Unit Tests — TTC and FSM](#6-unit-tests--ttc-and-fsm)
+6. [Unit Tests — UDS Diagnostics](#7-unit-tests--uds-diagnostics)
+7. [Unit Tests — Alert and PID](#8-unit-tests--alert-and-pid)
 
 ---
 
@@ -51,18 +50,7 @@ The implementation targets full compliance with MISRA C:2012 mandatory rules and
 
 ---
 
-## 3. Test Framework and Coverage Targets
-
-Unit tests are implemented using the **Unity** framework. Each test file corresponds to one module. Tests are compiled and executed on the host PC (NFR-POR-001), enabling fast SIL-level regression without target hardware.
-
-| Coverage metric | Target | Standard basis |
-|---|---|---|
-| Statement coverage | ≥ 80% | NFR-COD-006 · ISO 26262 ASIL B |
-| Branch / decision coverage | ≥ 60% | NFR-COD-007 · ISO 26262 ASIL B |
-
----
-
-## 4. Unit Tests — Perception
+## 3. Unit Tests — Perception
 
 **Module:** `aeb_perception.c` · **Requirements:** FR-PER-001..008, NFR-SAF-005 · [PR #56](https://github.com/erycaaf/AEB-stellantis-project/pull/53)
 
@@ -91,7 +79,7 @@ Unit tests are implemented using the **Unity** framework. Each test file corresp
 
 ---
 
-## 5. Unit Tests — CAN Interface
+## 4. Unit Tests — CAN Interface
 
 **Module:** `aeb_can.c` · **Requirements:** FR-CAN-001..004 · [PR #47](https://github.com/erycaaf/AEB-stellantis-project/pull/47)
 
@@ -115,7 +103,7 @@ Unit tests are implemented using the **Unity** framework. Each test file corresp
 
 ---
 
-## 6. Unit Tests — TTC and FSM
+## 5. Unit Tests — TTC and FSM
 
 **Modules:** `aeb_ttc.c`, `aeb_fsm.c` · **Requirements:** FR-DEC-001..011, FR-FSM-001..006, FR-BRK-001 · [PR #52](https://github.com/erycaaf/AEB-stellantis-project/pull/52)
 
@@ -150,7 +138,7 @@ Unit tests are implemented using the **Unity** framework. Each test file corresp
 
 ---
 
-## 7. Unit Tests — UDS Diagnostics
+## 6. Unit Tests — UDS Diagnostics
 
 **Module:** `aeb_uds.c` · **Requirements:** FR-UDS-001..005, NFR-SAF-004 · [PR #48](https://github.com/erycaaf/AEB-stellantis-project/pull/48)
 
@@ -184,7 +172,7 @@ Unit tests are implemented using the **Unity** framework. Each test file corresp
 
 ---
 
-## 8. Unit Tests — Alert and PID
+## 7. Unit Tests — Alert and PID
 
 **Modules:** `aeb_alert.c`, `aeb_pid.c` · **Requirements:** FR-ALR-001..004, FR-BRK-001..007, FR-DEC-006..007 · [PR #55](https://github.com/erycaaf/AEB-stellantis-project/pull/54)
 
