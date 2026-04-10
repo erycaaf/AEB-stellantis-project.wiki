@@ -77,7 +77,7 @@ Embedded C implementation details — software module structure and file respons
 V&V results across MIL, SIL, and Gazebo simulation — CCRs, CCRm, and CCRb scenario outcomes, stopping distance measurements, residual speed, speed reduction percentages, and acceptance criteria assessment per NFR-VAL-001..007.
 
 ### [Contributing and Configuration Management](Contributing-and-Configuration-Management)
-Git Flow branch strategy, Conventional Commits convention, PR workflow and description template, document versioning (SRS, Simulink model, DBC), C and test naming conventions, and the PR → requirement traceability log.
+Git Flow branch strategy, Conventional Commits convention, PR workflow and description template, document versioning (SRS, Simulink model, DBC), C and test naming conventions.
 
 
 ---
