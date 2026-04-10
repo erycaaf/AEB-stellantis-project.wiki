@@ -64,7 +64,7 @@ Unit tests are implemented using the **Unity** framework. Each test file corresp
 
 ## 4. Unit Tests — Perception
 
-**Module:** `aeb_perception.c` · **Requirements:** FR-PER-001..008, NFR-SAF-005
+**Module:** `aeb_perception.c` · **Requirements:** FR-PER-001..008, NFR-SAF-005 · [PR #56](https://github.com/erycaaf/AEB-stellantis-project/pull/53)
 
 | Test | Function | Requirement(s) | Verification objective | CHECKs |
 |---|---|---|---|---|
@@ -93,7 +93,7 @@ Unit tests are implemented using the **Unity** framework. Each test file corresp
 
 ## 5. Unit Tests — CAN Interface
 
-**Module:** `aeb_can.c` · **Requirements:** FR-CAN-001..004
+**Module:** `aeb_can.c` · **Requirements:** FR-CAN-001..004 · [PR #47](https://github.com/erycaaf/AEB-stellantis-project/pull/47)
 
 | Test | Function | Requirement(s) | Verification objective | CHECKs |
 |---|---|---|---|---|
@@ -117,7 +117,7 @@ Unit tests are implemented using the **Unity** framework. Each test file corresp
 
 ## 6. Unit Tests — TTC and FSM
 
-**Modules:** `aeb_ttc.c`, `aeb_fsm.c` · **Requirements:** FR-DEC-001..011, FR-FSM-001..006, FR-BRK-001
+**Modules:** `aeb_ttc.c`, `aeb_fsm.c` · **Requirements:** FR-DEC-001..011, FR-FSM-001..006, FR-BRK-001 · [PR #52](https://github.com/erycaaf/AEB-stellantis-project/pull/52)
 
 | Test | Function | Requirement(s) | Verification objective | CHECKs |
 |---|---|---|---|---|
@@ -152,7 +152,7 @@ Unit tests are implemented using the **Unity** framework. Each test file corresp
 
 ## 7. Unit Tests — UDS Diagnostics
 
-**Module:** `aeb_uds.c` · **Requirements:** FR-UDS-001..005, NFR-SAF-004
+**Module:** `aeb_uds.c` · **Requirements:** FR-UDS-001..005, NFR-SAF-004 · [PR #48](https://github.com/erycaaf/AEB-stellantis-project/pull/48)
 
 | Test | Function | Requirement(s) | Verification objective | CHECKs |
 |---|---|---|---|---|
@@ -186,7 +186,7 @@ Unit tests are implemented using the **Unity** framework. Each test file corresp
 
 ## 8. Unit Tests — Alert and PID
 
-**Modules:** `aeb_alert.c`, `aeb_pid.c` · **Requirements:** FR-ALR-001..004, FR-BRK-001..007, FR-DEC-006..007
+**Modules:** `aeb_alert.c`, `aeb_pid.c` · **Requirements:** FR-ALR-001..004, FR-BRK-001..007, FR-DEC-006..007 · [PR #55](https://github.com/erycaaf/AEB-stellantis-project/pull/54)
 
 | Test | Function | Requirement(s) | Verification objective | CHECKs |
 |---|---|---|---|---|
