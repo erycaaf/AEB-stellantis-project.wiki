@@ -71,7 +71,7 @@ Software Requirements Specification v2.0 — functional and non-functional requi
 Simulink/Stateflow model description — Kalman sensor fusion, FSM design rationale, TTC calculation, PID brake controller, Override\_Det logic, and UDS server. Covers key engineering decisions such as the braking floor condition, hysteresis policy, and POST\_BRAKE override rules.
 
 ### [C Implementation and Unit Tests](C-Implementation-and-Unit-Tests)
-Embedded C implementation details — software module structure and file responsibilities (`aeb_perception`, `aeb_ttc`, `aeb_fsm`, `aeb_alert`, `aeb_pid`, `aeb_can`, `aeb_uds`), MISRA C:2012 compliance, Unity-based unit test suite, statement and branch coverage results, and back-to-back equivalence against the Simulink model.
+Embedded C implementation details — software module structure and file responsibilities (`aeb_perception`, `aeb_ttc`, `aeb_fsm`, `aeb_alert`, `aeb_pid`, `aeb_can`, `aeb_uds`), MISRA C:2012 compliance, Unity-based unit test suite.
 
 ### [Verification and Validation](Verification-and-Validation)
 V&V results across MIL, SIL, and Gazebo simulation — CCRs, CCRm, and CCRb scenario outcomes, stopping distance measurements, residual speed, speed reduction percentages, and acceptance criteria assessment per NFR-VAL-001..007.
