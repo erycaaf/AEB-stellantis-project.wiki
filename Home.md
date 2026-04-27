@@ -29,7 +29,7 @@ The implementation follows a three-layer ADAS architecture (Perception · Decisi
 | TTC thresholds | 4.0 s · 3.0 s · 2.2 s · 1.8 s |
 | Distance floors | 20 m · 10 m · 5 m |
 | Warning lead time | ≥ 800 ms before first braking |
-| Functional requirements | 46 (FR) |
+| Functional requirements | 45 (FR) |
 | Non-functional requirements | 27 (NFR) |
 
 ---
